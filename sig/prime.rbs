@@ -343,6 +343,24 @@ class Prime
     # `PseudoPrimeGenerator`#succ raises `NotImplementedError`.
     #
     def succ: () -> Integer
+
+    # <!--
+    #   rdoc-file=lib/prime.rb
+    #   - with_index(offset = 0) { |prime, offset| ... }
+    # -->
+    # see `Enumerator`#with_index.
+    #
+    def with_index: (?Integer offset) { (Integer, Integer) -> void } -> void
+                  | (?Integer offset) -> Enumerator[[ Integer, Integer ], void]
+
+    # <!--
+    #   rdoc-file=lib/prime.rb
+    #   - with_object(obj) { |prime, obj| ... }
+    # -->
+    # see `Enumerator`#with_object.
+    #
+    def with_object: [T] (T obj) { (Integer, T) -> void } -> void
+                   | [T] (T obj) -> Enumerator[[ Integer, T ], void]
   end
 
   # <!-- rdoc-file=lib/prime.rb -->
@@ -351,6 +369,12 @@ class Prime
   # Uses `EratosthenesSieve`.
   #
   class EratosthenesGenerator < PseudoPrimeGenerator
+    # <!--
+    #   rdoc-file=lib/prime.rb
+    #   - new()
+    # -->
+    #
+    def initialize: () -> void
   end
 
   # <!-- rdoc-file=lib/prime.rb -->
@@ -358,6 +382,12 @@ class Prime
   # by trial division.
   #
   class TrialDivisionGenerator < PseudoPrimeGenerator
+    # <!--
+    #   rdoc-file=lib/prime.rb
+    #   - new()
+    # -->
+    #
+    def initialize: () -> void
   end
 
   # <!-- rdoc-file=lib/prime.rb -->
@@ -368,5 +398,11 @@ class Prime
   # by brute force method.
   #
   class Generator23 < PseudoPrimeGenerator
+    # <!--
+    #   rdoc-file=lib/prime.rb
+    #   - new()
+    # -->
+    #
+    def initialize: () -> void
   end
 end

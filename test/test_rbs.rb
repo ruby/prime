@@ -101,4 +101,69 @@ module RBSTypeTest
                        Prime.instance, :prime_division, 57
     end
   end
+
+  class PrimeEratosthenesGeneratorSingletonTest < Test::Unit::TestCase
+    include RBS::UnitTest::TypeAssertions
+
+    library "singleton", "prime"
+    testing "singleton(::Prime::EratosthenesGenerator)"
+
+    def test_new
+      assert_send_type "() -> ::Prime::EratosthenesGenerator",
+                       Prime::EratosthenesGenerator, :new
+      refute_send_type "(::Integer) -> ::Prime::EratosthenesGenerator",
+                       Prime::EratosthenesGenerator, :new, 10
+    end
+  end
+
+  class PrimeTrialDivisionGeneratorSingletonTest < Test::Unit::TestCase
+    include RBS::UnitTest::TypeAssertions
+
+    library "singleton", "prime"
+    testing "singleton(::Prime::TrialDivisionGenerator)"
+
+    def test_new
+      assert_send_type "() -> ::Prime::TrialDivisionGenerator",
+                       Prime::TrialDivisionGenerator, :new
+      refute_send_type "(::Integer) -> ::Prime::TrialDivisionGenerator",
+                       Prime::TrialDivisionGenerator, :new, 10
+    end
+  end
+
+  class PrimeGenerator23SingletonTest < Test::Unit::TestCase
+    include RBS::UnitTest::TypeAssertions
+
+    library "singleton", "prime"
+    testing "singleton(::Prime::Generator23)"
+
+    def test_new
+      assert_send_type "() -> ::Prime::Generator23",
+                       Prime::Generator23, :new
+      refute_send_type "(::Integer) -> ::Prime::Generator23",
+                       Prime::Generator23, :new, 10
+    end
+  end
+
+  class PrimePseudoPrimeGeneratorTest < Test::Unit::TestCase
+    include RBS::UnitTest::TypeAssertions
+
+    library "singleton", "prime"
+    testing "::Prime::PseudoPrimeGenerator"
+
+    def generator
+      Prime::EratosthenesGenerator.new.tap { |g| g.upper_bound = 10 }
+    end
+
+    def test_with_index
+      assert_send_type "() { (::Integer, ::Integer) -> void } -> void",
+                       generator, :with_index do |prime, index| end
+      assert_send_type "(::Integer) { (::Integer, ::Integer) -> void } -> void",
+                       generator, :with_index, 1 do |prime, index| end
+    end
+
+    def test_with_object
+      assert_send_type "(::Array[::Integer]) { (::Integer, ::Array[::Integer]) -> void } -> void",
+                       generator, :with_object, [] do |prime, array| array << prime end
+    end
+  end
 end
